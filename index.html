@@ -6,7 +6,18 @@
 <meta property="og:title" content="MiniSigma Wrapped 2026">
 <meta property="og:description" content="A Spotify-Wrapped-style recap of the year: votes, scoreboard, fans &amp; haters, blackjack, and your card.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ssantam1.github.io/minisigma-wrapped/">
+<meta property="og:url" content="https://www.santamorena.us/minisigma-wrapped/">
+<meta property="og:site_name" content="MiniSigma">
+<meta property="og:image" content="https://www.santamorena.us/minisigma-wrapped/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="MiniSigma Wrapped 2026 — title page: 7,215 upvotes, 152 downvotes, 97.9% of votes up">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MiniSigma Wrapped 2026">
+<meta name="twitter:description" content="A Spotify-Wrapped-style recap of the year: votes, scoreboard, fans &amp; haters, blackjack, and your card.">
+<meta name="twitter:image" content="https://www.santamorena.us/minisigma-wrapped/og-cover.png">
+<meta name="theme-color" content="#0b0b10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231ed760'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' font-family='sans-serif' font-weight='900' fill='%230b0b10'%3EM%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#0b0b10;--ink:#f5f2ea;--mut:#b9b3a8;--green:#1ed760;--pink:#ff4d8d;--violet:#8b5cf6;--orange:#ff8a1e;--cyan:#22d3ee;--card:#16161f;--line:#2a2a38}
@@ -64,11 +75,17 @@ ol.board .net{font-weight:900} .bar{height:8px;border-radius:99px;background:var
 .month.on .col,.month.on .downcol{filter:brightness(1.35);outline:2px solid #fff;outline-offset:2px}
 .chartcap{margin:0;font-size:13px;color:var(--mut)}
 .chartcap i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 6px 0 14px;vertical-align:-1px}
-.halves{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px}
-.half{display:flex;align-items:baseline;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
-.half b{font-size:clamp(32px,4vw,48px);font-weight:900;letter-spacing:-.02em}
-.half span{color:var(--mut);font-size:14px;line-height:1.45}
-.half.pink b{color:var(--pink)}
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:960px}
+.half{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.half-head{display:flex;align-items:baseline;gap:14px}
+.half-head b{font-size:clamp(40px,5vw,56px);font-weight:900;letter-spacing:-.02em;line-height:1}
+.half-head span{color:var(--mut);font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.half-sub{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--line);padding-top:12px;margin-top:auto;color:var(--mut);font-size:14px;line-height:1.45}
+.half-sub .mult{color:var(--pink);font-weight:800}
+.half-track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.half-track i{display:block;height:100%;background:var(--pink);border-radius:99px}
+.half-axis{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.half.pink .half-head b{color:var(--pink)}
 @media(max-width:640px){.month .upzone{height:96px}.month .downzone{height:52px}.halves{grid-template-columns:1fr}}
 button{font:inherit;background:var(--green);color:#06130a;border:0;border-radius:99px;padding:13px 22px;font-weight:800;cursor:pointer;min-height:44px}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -113,7 +130,6 @@ section .grid,.halves{margin-top:28px} #months{margin-top:18px}
 .uitem .unm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .uitem .uv{font-weight:900;white-space:nowrap}
 .uitem .uu{color:var(--mut);font-weight:500;font-size:14px;white-space:nowrap}
-.half b{min-width:88px}
 /* --- Your card: fixed 720px design, scaled to fit (identical on all devices) --- */
 #cardStage{position:relative;width:100%;max-width:720px;margin-top:20px;overflow:hidden}
 #card{width:720px;flex:none;transform-origin:top left;padding:36px 40px 32px;border-radius:24px;
@@ -158,9 +174,20 @@ section .grid,.halves{margin-top:28px} #months{margin-top:18px}
   <p class="chartcap reveal"><i style="background:var(--green);margin-left:0"></i>upvotes above the line · <i style="background:var(--pink)"></i>downvotes below — own scale, so the surge shows</p>
   <div class="months reveal" id="months"></div>
   <p class="reveal"><button class="ghost" id="monthDetail">Tap a month above</button></p>
+  <!-- Bar widths are the printed downvote shares on a 0–4% scale: 0.60/4 ≈ 15%, 3.51/4 ≈ 88%. -->
   <div class="halves reveal">
-    <div class="half"><b>22</b><span>downvotes · Jan–Jun<br>0.6% of all votes</span></div>
-    <div class="half pink"><b>130</b><span>downvotes · Jul–Dec<br>3.5% of all votes · ×5.9</span></div>
+    <div class="half">
+      <div class="half-head"><b>22</b><span>downvotes · Jan–Jun</span></div>
+      <div class="half-sub"><span>0.6% downvote share</span><span>3,643 upvotes</span></div>
+      <div class="half-track" aria-hidden="true"><i style="width:15%"></i></div>
+      <div class="half-axis" aria-hidden="true"><span>0%</span><span>4%</span></div>
+    </div>
+    <div class="half pink">
+      <div class="half-head"><b>130</b><span>downvotes · Jul–Dec</span></div>
+      <div class="half-sub"><span>3.5% downvote share · <span class="mult">×5.9</span></span><span>3,572 upvotes</span></div>
+      <div class="half-track" aria-hidden="true"><i style="width:88%"></i></div>
+      <div class="half-axis" aria-hidden="true"><span>0%</span><span>4%</span></div>
+    </div>
   </div>
 </section>
 
