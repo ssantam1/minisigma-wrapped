@@ -1,0 +1,10 @@
+server.log
+__pycache__/
+*.pyc
+# Local QA artifacts only — never publish screenshots/run logs
+qa-output/
+# Ad-hoc QA probes kept local (public repo ships test_interactive.py only)
+qa-*.py
+qa_suite.py
+# Internal deployment-prep notes
+GITHUB_PAGES_TODO.md
